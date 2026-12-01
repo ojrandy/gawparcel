@@ -64,9 +64,9 @@ The same app runs on cPanel through Phusion Passenger. Differences from the tabl
 | Application root | `gawparcel` (the clone folder, relative to home) |
 | Application URL | the GAW Parcel Delivery domain, path empty |
 | Application startup file | **`app.cjs`** (Passenger `require()`s the file; `app.cjs` dynamic-imports the ES-module server) |
-| Install + build | Node.js app page → **Run NPM Install** (`postinstall` builds `dist/` and `dist-server/`) → **Restart** |
+| Install + build | Node.js app page → **Run NPM Install** (installs into `~/nodevenv/…`, where there is no `src/`, so `postinstall` skips the build) → cPanel **Terminal**: paste the app page's "enter to the virtual environment" command, then `npm run build` → **Restart** |
 | Port | Don't set `PORT`; Passenger assigns it |
-| Updates | Git Version Control → Manage → Pull or Deploy → **Update from Remote** → Node.js app → Run NPM Install → Restart |
+| Updates | Git Version Control → Manage → Pull or Deploy → **Update from Remote** → Run NPM Install (only if dependencies changed) → Terminal `npm run build` → Restart |
 
 Put `DB_PATH`/`UPLOADS_DIR` in `/home/<cpuser>/gawparcel-data/` and add them with the app page's **Add Variable**.
 If admin login loops on HTTPS (session cookie not kept), add `RequestHeader set X-Forwarded-Proto "https" env=HTTPS`
