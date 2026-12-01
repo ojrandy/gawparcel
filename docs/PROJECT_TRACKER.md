@@ -238,6 +238,7 @@ Only open items are listed. Numbers are kept stable because code and docs refer 
 | Date | Task | Note |
 |---|---|---|
 | 2026-10-30 | **GAW Parcel Delivery launch** | See below. |
+| 2026-12-01 | cPanel hosting | `app.cjs` Passenger startup file (CommonJS shim that imports the ES-module server); DEPLOYMENT.md §3a for cPanel/CloudLinux. Verified: build passes, `node app.cjs` serves `/` and `/api/health`. |
 
 ### 2026-10-30 GAW Parcel Delivery launch
 - **P1 (L.1):** branch `gaw`; launch plan (`PROMPTS.md`) and the logo source `images/gaw-parcel-delivery-logo.png` committed; every git remote removed from the local clone (`git remote -v` is empty); baseline `npm run build` and `npm test` recorded; old-brand inventory kept in chat only.

@@ -52,6 +52,26 @@ Hostinger's hPanel screens change from time to time. If a label below doesn't ma
 | Start command | `npm start` → `node dist-server/server/index.js` |
 | Port | Use the port the platform provides (`PORT` env var). The server reads `process.env.PORT` |
 
+### 3a. cPanel hosts (CloudLinux "Setup Node.js App", e.g. GreenGeeks)
+
+The same app runs on cPanel through Phusion Passenger. Differences from the table above:
+
+| Setting | Value |
+|---|---|
+| Code | cPanel → **Git™ Version Control** → Create → clone `https://github.com/ojrandy/gawparcel.git` (private repo: add cPanel's SSH key as a GitHub deploy key and clone `git@github.com:ojrandy/gawparcel.git`) into e.g. `/home/<cpuser>/gawparcel` (**not** inside `public_html`) |
+| Node.js version | **22.13+ or 24.x**. Never the default 10.x. On 22.5–22.12 also add env var `NODE_OPTIONS=--experimental-sqlite` |
+| Application mode | **Production** (sets `NODE_ENV=production`) |
+| Application root | `gawparcel` (the clone folder, relative to home) |
+| Application URL | the GAW Parcel Delivery domain, path empty |
+| Application startup file | **`app.cjs`** (Passenger `require()`s the file; `app.cjs` dynamic-imports the ES-module server) |
+| Install + build | Node.js app page → **Run NPM Install** (`postinstall` builds `dist/` and `dist-server/`) → **Restart** |
+| Port | Don't set `PORT`; Passenger assigns it |
+| Updates | Git Version Control → Manage → Pull or Deploy → **Update from Remote** → Node.js app → Run NPM Install → Restart |
+
+Put `DB_PATH`/`UPLOADS_DIR` in `/home/<cpuser>/gawparcel-data/` and add them with the app page's **Add Variable**.
+If admin login loops on HTTPS (session cookie not kept), add `RequestHeader set X-Forwarded-Proto "https" env=HTTPS`
+to the domain's `.htaccess`, above cPanel's Passenger block.
+
 ## 4. Environment variables (set in hPanel, never commit)
 
 Create the persistent folder first, **outside** the app/deploy directory, e.g. `/home/<hostinger-user>/gawparcel-data/`.
